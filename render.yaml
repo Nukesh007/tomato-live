@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: tomato-live
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_SECRET
+        generateValue: true
+      - key: EVAL_MODE
+        value: "true"
+      - key: WEBHOOK_SECRET
+        value: whsec_aiopen_r2_test
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: tomato-redis
+          property: connectionString
+  - type: keyvalue
+    name: tomato-redis
+    plan: free
+    maxmemoryPolicy: noeviction
+    ipAllowList: []
